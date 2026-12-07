@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOISE MACHINE</title>
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="css/noma_style.css">
+    <style>
+        /* Scoped style for the copyright/branding text */
+        .footer-logo-container {
+            position: relative; /* Enables absolute positioning for the copyright text inside */
+        }
+        .footer-branding {
+            position: absolute;
+            right: 30px;
+            bottom: 20px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #666666; /* Subtle, muted color */
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FIXED FULLSCREEN BACKGROUND IMAGE -->
+    <div class="hero-fixed-bg"></div>
+
+    <!-- TOP SECTION: SCROLLING HERO TEXT & BUTTON -->
+    <div class="hero-section">
+        <div class="header-content-wrapper">
+            <!-- 1. TEXT LOGO BLOCK -->
+            <div class="text-logo">
+                <div class="logo-line-1">NOISE MACHINE</div>
+                <!-- Target for scramble script -->
+                <div class="logo-line-2" id="scramble-text" data-target="SUPERSONIC. SUPERCOMPUTER.">スーパーソニック スーパーコンピューター</div>
+            </div>
+            
+            <!-- 2. SIGN UP BUTTON -->
+            <a href="https://forms.gle/B5qYwytxhWo8QknY7" class="signup-button">JOIN THE TRIP</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT WRAPPER: Scrolls up as a solid curtain over the background -->
+    <div class="main-content-wrapper">
+
+        <!-- SCROLLING SECTIONS: PICTURES + TEXT -->
+        <div class="container">
+
+            <!-- SECTION 1 (Using optimized video playback loop) -->
+            <div class="feature-row">
+                <video class="feature-image" autoplay loop muted playsinline preload="metadata" poster="images/noma/stereoboy_stronger.jpg">
+                    <source src="images/noma/noma_stronger.webm" type="video/webm">
+                    <source src="images/noma/noma_stronger.mp4" type="video/mp4">
+                </video>
+                <div class="feature-text">
+                    <h2>More than music.</h2>
+                    <p>Noise Machine puts music beyond your ears. See the sounds you love with hypnotizing audio reactive visualizers. Enjoy gorgeous album artwork in full color. Tune, sculpt, and morph your music with its real-time audio effects engine. Enjoy its super-clicky tactile controls. Turn on. Tune in. Drop out.</p>
+                </div>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div class="feature-row reverse">
+                <img src="images/noma/sb_logicboard_back.png" alt="Feature 2" class="feature-image">
+                <div class="feature-text">
+                    <h2>More than a computer.</h2>
+                    <p>Noise Machine is to music what a Singer 911 is to driving. It plays hi-res digital media, yet feels like an analogue tape deck. It boots under a second, yet provides full-color album artwork. Designed from the ground up to deliver everything a great song has to offer, and then some - put simply, it's the most fun way to enjoy music.</p>
+                </div>
+            </div>
+
+            <!-- SECTION 3 -->
+            <div class="feature-row">
+                <img src="images/noma/YOUR_IMAGE_3.jpg" alt="Feature 3" class="feature-image">
+                <div class="feature-text">
+                    <h2>Get lost in the sauce.</h2>
+                    <p>Noise Machine is your device, and that means you have complete control to do whatever you want with it. Explore and experiment via the cartridge port. Write your own custom firmware. Design your own cartridges. Run over it with a truck. We don't care. It's yours.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TECH SPECS SECTION -->
+        <div class="tech-specs-section">
+            <h2>TECH SPECS</h2>
+            <table class="specs-table">
+                <tr>
+                    <th>Processor</th>
+                    <td>RP2350B 32-Bit Dual-core ARM Cortex-M33 MCU with 520KB of RAM</td>
+                </tr>
+                <tr>
+                    <th>Display</th>
+                    <td>1.54" 240x240 TFT LCD with full 16-bit color and 80 degree viewing angle</td>
+                </tr>
+                <tr>
+                    <th>Audio</th>
+                    <td>Texas Instruments TLV320DAC3100 stereo DAC with integrated 2.5W speaker amp</td>
+                </tr>
+                <tr>
+                    <th>Battery</th>
+                    <td>720mAh rechargeable Lithium Polymer cell. 10.5 hours of continuous headphones playback.</td>
+                </tr>
+                <tr>
+                    <th>Controls</th>
+                    <td>D-pad + A/B/START/SELECT buttons with optional tactile dome switches</td>
+                </tr>
+                <tr>
+                    <th>Expansion</th>
+                    <td>Modular cartridge port for custom firmware and hardware expansion</td>
+                </tr>
+                <tr>
+                    <th>Boot Time</th>
+                    <td>Under 1-second instant-on boot sequence</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- BOTTOM SECTION: CENTERED LOGO + BOTTOM-RIGHT TEXT -->
+        <div class="footer-logo-container">
+            <img src="images/noma/MW_Full_Logo_White_On_Transparent.png" alt="Bottom Logo" class="footer-logo">
+            <div class="footer-branding">Min Works 2026</div>
+        </div>
+
+    </div>
+
+    <!-- Scramble Effect Script -->
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            const el = document.getElementById("scramble-text");
+            const targetText = el.getAttribute("data-target");
+            const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*-_";
+            
+            // Set initial state to Japanese proportional size
+            el.classList.add("is-japanese");
+            
+            const startDelay = 1500; // Delay before dissolve starts
+            
+            setTimeout(() => {
+                let iteration = 0;
+                const maxIterations = targetText.length;
+                
+                // Switch classes: remove Japanese sizing/font, add English sizing/font
+                el.classList.remove("is-japanese");
+                el.classList.add("is-english");
+                
+                const interval = setInterval(() => {
+                    el.innerText = targetText
+                        .split("")
+                        .map((char, index) => {
+                            if (char === " ") return " ";
+                            if (index < iteration) {
+                                return targetText[index];
+                            }
+                            return glyphs[Math.floor(Math.random() * glyphs.length)];
+                        })
+                        .join("");
+
+                    if (iteration >= maxIterations) {
+                        clearInterval(interval);
+                        el.innerText = targetText; 
+                    }
+                    
+                    iteration += 1/1.5; 
+                }, 40);
+            }, startDelay);
+        });
+    </script>
+</body>
+</html>

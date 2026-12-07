@@ -1,0 +1,304 @@
+/* ==========================================================================
+   FONT REGISTRATION
+   ========================================================================== */
+@font-face {
+    font-family: 'Nicokaku';
+    src: url('nicokaku.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* ==========================================================================
+   EASY TWEAK CONTROLS (Edit these values to change sizes & spacing)
+   ========================================================================== */
+:root {
+    /* Colors */
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --button-bg: #ffffff;
+    --button-text: #000000;
+    --hero-bg-image: url('../images/noma/stereoboy_stronger.jpg'); /* Path relative to css/ folder */
+    --hero-overlay-opacity: 0.45; /* 0 = no tint, 1 = pure black */
+
+    /* Top & Bottom Padding for the Hero Screen */
+    --hero-padding-top: 18vh;            
+    --hero-padding-bottom: 60px;         
+
+    /* Spacing Between Hero Objects */
+    --space-banner-to-slogan: 50px;      
+    --space-slogan-to-button: 140px;      
+
+    /* Text Logo Controls */
+    --logo-width: 60vw;                  
+    --space-between-logo-lines: 0px;    
+
+    /* Line 1 */
+    --line-1-scale-x: 1.0;               
+
+    /* Line 2 */
+    --line-2-scale-x: 1.0;               
+
+    /* Main Content Container */
+    --page-max-width: 900px;
+
+    /* Feature Rows */
+    --space-between-rows: 100px;
+    --space-between-image-and-text: 40px;
+    --image-width: 50%;          
+    --row-vertical-align: center; 
+    --text-align: left;           
+
+    /* Font Sizes & Spacing */
+    --heading-size: 42px;
+    --body-text-size: 18px;
+    --feature-heading-gap: 20px;  /* Spacing between h2 and p in features */
+    --feature-line-height: 1.6;   /* Paragraph line spacing in features */
+
+    /* Tech Specs Tunable Controls */
+    --specs-max-width: 900px;
+    --specs-margin-top: 40px;
+    --specs-margin-bottom: 60px;
+    --specs-padding-y: 16px;          /* Vertical padding inside table rows */
+    --specs-padding-x: 12px;          /* Horizontal padding inside table rows */
+    --specs-line-height: 1.5;         /* Line height for text inside table cells */
+    --specs-label-width: 35%;         /* Width of the spec category column */
+    
+    /* Font Sizes (Tunable Separately) */
+    --specs-th-font-size: 24px;       /* Font size for the spec labels (th) */
+    --specs-td-font-size: 16px;       /* Font size for the descriptions (td) */
+    
+    --specs-border-color: #222222;    /* Subtle dark border color */
+}
+
+/* ==========================================================================
+   PAGE STRUCTURE
+   ========================================================================== */
+body, html {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Pinned background layer */
+.hero-fixed-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 0;
+    pointer-events: none; /* Ensures it never blocks clicks */
+
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, var(--hero-overlay-opacity)), rgba(0, 0, 0, var(--hero-overlay-opacity))),
+        var(--hero-bg-image);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--bg-color);
+}
+
+/* Transparent hero container that scrolls normally with the page */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    box-sizing: border-box;
+    padding: var(--hero-padding-top) 20px var(--hero-padding-bottom) 20px;
+    text-align: center;
+    background: transparent;
+}
+
+/* Add this right below .hero-section so everything below slides cleanly over it */
+.main-content-wrapper {
+    position: relative;
+    z-index: 2;
+    background-color: var(--bg-color);
+    padding-top: 60px; /* Gives breathing room between the hero edge and Section 1 */
+}
+
+/* Top Header Section Container */
+.header-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Text Logo Wrapper */
+.text-logo {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: var(--logo-width);
+    margin: 0 auto;
+    gap: var(--space-between-logo-lines);
+}
+
+.logo-line-1 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 11.5cqw; 
+    line-height: 1;
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.logo-line-2 {
+    font-family: 'Nicokaku', Arial, sans-serif;
+    line-height: 1;
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Size specifically proportioned for the shorter Japanese string */
+.logo-line-2.is-japanese {
+    font-size: 7.2cqw; 
+}
+
+/* Size specifically proportioned for the longer English string */
+.logo-line-2.is-english {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 5.7cqw; 
+}
+
+/* Sign Up Button */
+.signup-button {
+    display: inline-block;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 16px;
+    text-decoration: none;
+    padding: 15px 35px;
+    border: none;
+    cursor: pointer;
+    margin-top: var(--space-slogan-to-button);
+}
+
+/* Content Sections */
+.container {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.feature-row {
+    display: flex;
+    align-items: var(--row-vertical-align);
+    gap: var(--space-between-image-and-text);
+    margin-bottom: var(--space-between-rows);
+}
+
+.feature-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.feature-image {
+    width: var(--image-width);
+    height: auto;
+    background-color: #1a1a1a;
+}
+
+.feature-text {
+    flex: 1;
+    text-align: var(--text-align);
+}
+
+.feature-text h2 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: var(--heading-size);
+    margin-top: 0;
+    margin-bottom: var(--feature-heading-gap); /* Controls gap between h2 and paragraph */
+    line-height: 1.1;
+}
+
+.feature-text p {
+    font-family: Arial, sans-serif;
+    font-size: var(--body-text-size);
+    line-height: var(--feature-line-height); /* Controls paragraph line-height */
+    margin: 0;
+}
+
+/* Footer Logo Container */
+.footer-logo-container {
+    text-align: center;
+    font-weight: bold;
+    padding: 60px 20px;
+}
+
+.footer-logo {
+    max-width: 200px;
+    height: auto;
+}
+
+.tech-specs-section {
+    max-width: var(--specs-max-width);
+    margin: var(--specs-margin-top) auto var(--specs-margin-bottom) auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.tech-specs-section h2 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: var(--heading-size);
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-family: Arial, sans-serif;
+}
+
+.specs-table tr {
+    border-bottom: 1px solid var(--specs-border-color);
+}
+
+.specs-table th, 
+.specs-table td {
+    padding: var(--specs-padding-y) var(--specs-padding-x);
+    line-height: var(--specs-line-height);
+    vertical-align: top;
+}
+
+.specs-table th {
+    width: var(--specs-label-width);
+    font-family: "Arial Black", Arial, sans-serif;
+    font-weight: 900;
+    font-size: var(--specs-th-font-size); /* Uses the larger label font size */
+    color: #ffffff;
+}
+
+.specs-table td {
+    font-size: var(--specs-td-font-size); /* Uses the separate, smaller description size */
+    color: #cccccc;
+}
+
+/* Basic Mobile Stacking */
+@media (max-width: 700px) {
+    .feature-row, .feature-row.reverse {
+        flex-direction: column;
+    }
+    .feature-image, .feature-text {
+        width: 100%;
+    }
+}
