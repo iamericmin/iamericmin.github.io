@@ -155,8 +155,8 @@ body, html {
 
 .logo-line-1 {
     font-family: 'ArialBlackTTF', "Arial Black", Arial, sans-serif;
-    font-style: italic;
     font-weight: 900;
+    font-style: normal; /* Change from italic to normal, or add an italic @font-face */
     font-size: 11.5cqw; 
     line-height: 1;
     width: 100%;
@@ -177,20 +177,19 @@ body, html {
     font-size: 7.2cqw; 
 }
 
-/* Size specifically proportioned for the longer English string */
 .logo-line-2.is-english {
     font-family: 'ArialBlackTTF', "Arial Black", Arial, sans-serif;
-    font-style: italic;
     font-weight: 900;
+    font-style: normal; /* Match normal style */
     font-size: 5.7cqw; 
 }
 
-/* Sign Up Button */
 .signup-button {
     display: inline-block;
     background-color: var(--button-bg);
     color: var(--button-text);
     font-family: 'ArialBlackTTF', "Arial Black", Arial, sans-serif;
+    font-weight: 900; /* Added to match @font-face weight */
     font-size: 16px;
     text-decoration: none;
     padding: 15px 35px;
@@ -230,9 +229,10 @@ body, html {
 
 .feature-text h2 {
     font-family: 'ArialBlackTTF', "Arial Black", Arial, sans-serif;
+    font-weight: 900; /* Added to match @font-face weight */
     font-size: var(--heading-size);
     margin-top: 0;
-    margin-bottom: var(--feature-heading-gap); /* Controls gap between h2 and paragraph */
+    margin-bottom: var(--feature-heading-gap);
     line-height: 1.1;
 }
 
