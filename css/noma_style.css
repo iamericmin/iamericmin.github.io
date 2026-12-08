@@ -156,7 +156,7 @@ body, html {
 .logo-line-1 {
     font-family: 'ArialBlackTTF', "Arial Black", Arial, sans-serif;
     font-weight: 900;
-    font-style: normal; /* Change from italic to normal, or add an italic @font-face */
+    font-style: italic; /* Change from italic to normal, or add an italic @font-face */
     font-size: 11.5cqw; 
     line-height: 1;
     width: 100%;
